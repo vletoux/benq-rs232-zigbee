@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="820" height="340" fill="#ffffff"/>
+
+  <!-- XIAO -->
+  <rect x="20" y="60" width="180" height="220" rx="8" fill="#f2f2f2" stroke="#333"/>
+  <text x="110" y="45" text-anchor="middle" font-weight="bold">XIAO ESP32-C6</text>
+  <text x="185" y="104" text-anchor="end">3V3</text>
+  <text x="185" y="144" text-anchor="end">GND</text>
+  <text x="185" y="184" text-anchor="end">D7 / GPIO17 (TX)</text>
+  <text x="185" y="224" text-anchor="end">D6 / GPIO16 (RX)</text>
+  <text x="40" y="264" fill="#666" font-size="12">USB-C: 5 V power</text>
+
+  <!-- Joy-IT -->
+  <rect x="320" y="60" width="180" height="220" rx="8" fill="#e8f0fb" stroke="#333"/>
+  <text x="410" y="45" text-anchor="middle" font-weight="bold">Joy-IT COM-TTL-RS232</text>
+  <text x="335" y="104">VCC</text>
+  <text x="335" y="144">GND</text>
+  <text x="335" y="184">TXD</text>
+  <text x="335" y="224">RXD</text>
+  <text x="485" y="144" text-anchor="end">GND</text>
+  <text x="485" y="184" text-anchor="end">RX</text>
+  <text x="485" y="224" text-anchor="end">TX</text>
+  <text x="410" y="264" text-anchor="middle" fill="#666" font-size="12">TTL      |      RS232</text>
+
+  <!-- DB9 -->
+  <rect x="620" y="60" width="180" height="220" rx="8" fill="#fbf3e6" stroke="#333"/>
+  <text x="710" y="45" text-anchor="middle" font-weight="bold">Female DB9</text>
+  <text x="635" y="144">5 (GND)</text>
+  <text x="635" y="184">2</text>
+  <text x="635" y="224">3</text>
+  <text x="710" y="264" text-anchor="middle" fill="#666" font-size="12">→ projector RS232 port</text>
+
+  <!-- TTL -->
+  <line x1="200" y1="100" x2="320" y2="100" stroke="#d00" stroke-width="3"/>
+  <line x1="200" y1="140" x2="320" y2="140" stroke="#000" stroke-width="3"/>
+  <line x1="200" y1="180" x2="320" y2="180" stroke="#2a9d3a" stroke-width="3"/>
+  <line x1="200" y1="220" x2="320" y2="220" stroke="#f08c00" stroke-width="3"/>
+
+  <!-- RS232 -->
+  <line x1="500" y1="140" x2="620" y2="140" stroke="#000" stroke-width="3"/>
+  <line x1="500" y1="180" x2="620" y2="180" stroke="#2a9d3a" stroke-width="3"/>
+  <line x1="500" y1="220" x2="620" y2="220" stroke="#f08c00" stroke-width="3"/>
+
+  <text x="410" y="320" text-anchor="middle" font-size="12" fill="#666">green: ESP to projector    orange: projector to ESP    black: ground    red: 3.3 V    (labels as printed on the Joy-IT)</text>
+</svg>

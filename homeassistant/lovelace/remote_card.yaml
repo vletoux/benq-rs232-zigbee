@@ -1,0 +1,164 @@
+# Home Assistant "BenQ remote" card (paste into a Manual card).
+# Same layout as the MH560C physical remote. Assumes the Zigbee2MQTT device is named "Projector".
+# Keys without an RS232 command (zoom [+], SOUND MODE) are shown but do nothing.
+# ON, MENU, SOURCE, MUTE and ECO BLANK light up according to the state reported by the projector.
+type: vertical-stack
+cards:
+  # ON / OFF
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+      - type: tile
+        entity: switch.projector_power
+        name: "ON"
+        icon: mdi:power
+        color: green
+        vertical: true
+        tap_action:
+          action: perform-action
+          perform_action: switch.turn_on
+          target: {entity_id: switch.projector_power}
+        icon_tap_action:
+          action: perform-action
+          perform_action: switch.turn_on
+          target: {entity_id: switch.projector_power}
+      - type: markdown
+        content: "&nbsp;"
+      - type: tile
+        entity: switch.projector_power
+        name: "OFF"
+        icon: mdi:power-standby
+        color: red
+        vertical: true
+        hide_state: true
+        tap_action:
+          action: perform-action
+          perform_action: switch.turn_off
+          target: {entity_id: switch.projector_power}
+        icon_tap_action:
+          action: perform-action
+          perform_action: switch.turn_off
+          target: {entity_id: switch.projector_power}
+  # Keystone / zoom / game
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+      - type: button
+        name: Keystone (hold = −)
+        icon: mdi:trapezoid
+        tap_action: {action: perform-action, perform_action: mqtt.publish, data: {topic: zigbee2mqtt/Projector/set, payload: '{"key":"vkeystone+"}'}}
+        hold_action: {action: perform-action, perform_action: mqtt.publish, data: {topic: zigbee2mqtt/Projector/set, payload: '{"key":"vkeystone-"}'}}
+      - type: button
+        name: "[+] (n/a)"
+        icon: mdi:magnify-plus-outline
+        tap_action: {action: none}
+        hold_action: {action: none}
+      - type: button
+        name: Game
+        icon: mdi:gamepad-variant-outline
+        tap_action:
+          action: perform-action
+          perform_action: select.select_option
+          target: {entity_id: select.projector_picture_mode}
+          data: {option: game}
+  # Direction pad
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+      - type: markdown
+        content: "&nbsp;"
+      - type: button
+        name: ▲
+        icon: mdi:chevron-up
+        show_name: false
+        tap_action: {action: perform-action, perform_action: mqtt.publish, data: {topic: zigbee2mqtt/Projector/set, payload: '{"key":"up"}'}}
+      - type: markdown
+        content: "&nbsp;"
+      - type: button
+        name: ◀
+        icon: mdi:chevron-left
+        show_name: false
+        tap_action: {action: perform-action, perform_action: mqtt.publish, data: {topic: zigbee2mqtt/Projector/set, payload: '{"key":"left"}'}}
+      - type: button
+        name: OK
+        icon: mdi:circle-outline
+        tap_action: {action: perform-action, perform_action: mqtt.publish, data: {topic: zigbee2mqtt/Projector/set, payload: '{"key":"enter"}'}}
+      - type: button
+        name: ▶
+        icon: mdi:chevron-right
+        show_name: false
+        tap_action: {action: perform-action, perform_action: mqtt.publish, data: {topic: zigbee2mqtt/Projector/set, payload: '{"key":"right"}'}}
+      - type: markdown
+        content: "&nbsp;"
+      - type: button
+        name: ▼
+        icon: mdi:chevron-down
+        show_name: false
+        tap_action: {action: perform-action, perform_action: mqtt.publish, data: {topic: zigbee2mqtt/Projector/set, payload: '{"key":"down"}'}}
+      - type: markdown
+        content: "&nbsp;"
+  # BACK / MENU / SOURCE, sound, modes
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+      - type: button
+        name: BACK
+        icon: mdi:keyboard-return
+        tap_action: {action: perform-action, perform_action: mqtt.publish, data: {topic: zigbee2mqtt/Projector/set, payload: '{"key":"back"}'}}
+      - type: button
+        name: MENU
+        icon: mdi:menu
+        entity: switch.projector_menu
+        tap_action: {action: toggle}
+      - type: button
+        name: SOURCE
+        icon: mdi:import
+        entity: switch.projector_source_menu
+        tap_action: {action: toggle}
+      - type: button
+        name: Mute
+        icon: mdi:volume-off
+        entity: switch.projector_mute
+        tap_action: {action: toggle}
+      - type: button
+        name: Vol −
+        icon: mdi:volume-medium
+        tap_action: {action: perform-action, perform_action: mqtt.publish, data: {topic: zigbee2mqtt/Projector/set, payload: '{"key":"vol-"}'}}
+      - type: button
+        name: Vol +
+        icon: mdi:volume-high
+        tap_action: {action: perform-action, perform_action: mqtt.publish, data: {topic: zigbee2mqtt/Projector/set, payload: '{"key":"vol+"}'}}
+      - type: button
+        name: SOUND MODE (n/a)
+        icon: mdi:music-note-outline
+        tap_action: {action: none}
+        hold_action: {action: none}
+      - type: button
+        name: PIC MODE
+        icon: mdi:image-filter-hdr
+        entity: select.projector_picture_mode
+        show_state: true
+        tap_action: {action: more-info}
+      - type: button
+        name: ECO BLANK
+        icon: mdi:projector-off
+        entity: switch.projector_blank
+        tap_action: {action: toggle}
+  # State feedback
+  - type: entities
+    title: Projector state
+    entities:
+      - entity: select.projector_source
+        name: Source
+      - entity: number.projector_volume
+        name: Volume
+      - entity: select.projector_light_mode
+        name: Light mode
+      - entity: sensor.projector_light_hours
+        name: Light hours
+      - entity: sensor.projector_last_response
+        name: Last response
